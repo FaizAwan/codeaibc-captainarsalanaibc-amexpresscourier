@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Register your courier company</h1>
+  <p class="muted">PKR {{ subscription_price_pkr }} per month after a free account setup.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <label>{{ field.label }}{{ field }}
+        {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
+      </label>
+    {% endfor %}
+    <button class="btn btn-primary btn-block" type="submit">Create account</button>
+  </form>
+</section>
+{% endblock %}

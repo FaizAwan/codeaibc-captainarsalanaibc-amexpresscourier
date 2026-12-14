@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<section class="container page">
+  <h1>Super Admin dashboard</h1>
+
+  <div class="grid-3">
+    <div class="card"><h3>Tenants</h3><p>{{ tenant_count }} total, {{ active_tenants }} active</p></div>
+    <div class="card"><h3>Users</h3><p>{{ user_count }} registered</p></div>
+    <div class="card"><h3>Revenue (approved)</h3><p>PKR {{ total_revenue }} <small>({{ approved_revenue }} this month)</small></p></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Pending payments</h3>
+      <table class="table">
+        <thead><tr><th>Tenant</th><th>Method</th><th>Reference</th><th>Amount</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for p in pending_payments %}
+          <tr>
+            <td>{{ p.tenant.name }}</td>
+            <td>{{ p.get_method_display }}</td>
+            <td>{{ p.reference }}</td>
+            <td>PKR {{ p.amount_pkr }}</td>
+            <td>
+              <form method="post" action="{% url 'core:approve_payment' p.pk %}" class="inline">{% csrf_token %}<button class="btn btn-primary">Approve</button></form>
+              <form method="post" action="{% url 'core:reject_payment' p.pk %}" class="inline">{% csrf_token %}<button class="btn btn-ghost">Reject</button></form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5">No pending payments.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Tenants</h3>
+      <table class="table">
+        <thead><tr><th>Name</th><th>Status</th><th>Payments</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for t in tenants %}
+          <tr>
+            <td>{{ t.name }}</td>
+            <td>{{ t.status }}</td>
+            <td>{{ t.payment_count }}</td>
+            <td>
+              <form method="post" action="{% url 'core:toggle_tenant' t.pk %}" class="inline">{% csrf_token %}<button class="btn btn-ghost">Suspend/Reactivate</button></form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4">No tenants yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Subscriptions expiring soon</h3>
+      <ul class="list">
+        {% for s in expiring_soon %}<li>{{ s.tenant.name }} — expires {{ s.expires_at|date:"d M Y" }}</li>
+        {% empty %}<li>None expiring in the next 5 days.</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Unhandled contact messages</h3>
+      <ul class="list">
+        {% for m in messages %}<li>{{ m.subject }} — {{ m.name }} ({{ m.email }})</li>
+        {% empty %}<li>No new messages.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

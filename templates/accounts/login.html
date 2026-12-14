@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to your {{ company_name }} dashboard.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>{{ form.username.label }}{{ form.username }}</label>
+    <label>{{ form.password.label }}{{ form.password }}</label>
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+  </form>
+  <p class="muted center">New courier company? <a href="{% url 'accounts:signup' %}">Create an account</a></p>
+</section>
+{% endblock %}

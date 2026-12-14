@@ -1,0 +1,6 @@
+django
+psycopg[binary]
+dj-database-url
+python-dotenv
+whitenoise
+gunicorn

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Subscription{% endblock %}
+{% block content %}
+<section class="container page">
+  <h1>Subscription</h1>
+  {% if active_subscription %}
+    <div class="card"><p>Active until <strong>{{ active_subscription.expires_at|date:"d M Y" }}</strong>.</p></div>
+  {% else %}
+    <div class="card warn"><p>Your subscription is not active. Pay PKR {{ subscription_price_pkr }} to unlock operations.</p></div>
+  {% endif %}
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Submit payment</h3>
+      <p class="muted">Send PKR {{ subscription_price_pkr }} to our JazzCash/EasyPaisa/bank account, then enter the reference. A Super Admin verifies it.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <label>{{ field.label }}{{ field }}
+            {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
+          </label>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Submit for verification</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Payment history</h3>
+      <table class="table">
+        <thead><tr><th>Date</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for p in payments %}
+          <tr><td>{{ p.created_at|date:"d M Y" }}</td><td>{{ p.get_method_display }}</td><td>{{ p.reference }}</td><td>{{ p.get_status_display }}</td></tr>
+        {% empty %}
+          <tr><td colspan="4">No payments yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

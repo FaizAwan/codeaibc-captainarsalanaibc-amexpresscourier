@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+<section class="container page narrow">
+  <h1>Contact us</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <label>{{ field.label }}{{ field }}
+        {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
+      </label>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+</section>
+{% endblock %}

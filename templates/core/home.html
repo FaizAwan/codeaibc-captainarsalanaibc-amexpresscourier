@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Courier & parcel management, <span>made simple.</span></h1>
+      <p>{{ BRAND_TAGLINE }} Run bookings, riders, routes, COD and live tracking from one secure platform.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="{% url 'accounts:signup' %}">Start your company</a>
+        <a class="btn btn-outline" href="{% url 'core:pricing' %}">View pricing</a>
+      </div>
+    </div>
+    <form class="track-box" method="get" action="{% url 'core:home' %}">
+      <h3>Track a parcel</h3>
+      <input class="input" name="tracking" placeholder="e.g. AMX123456789PK" required>
+      <button class="btn btn-orange btn-block" type="submit">Track</button>
+    </form>
+  </div>
+</section>
+<section class="container grid-3">
+  <div class="card"><h3>Smart booking</h3><p>Create parcels in seconds with auto-generated tracking numbers.</p></div>
+  <div class="card"><h3>Live tracking</h3><p>Every scan is saved with location, time and staff member.</p></div>
+  <div class="card"><h3>COD control</h3><p>Track rider collections and settlements with clear reports.</p></div>
+</section>
+{% endblock %}

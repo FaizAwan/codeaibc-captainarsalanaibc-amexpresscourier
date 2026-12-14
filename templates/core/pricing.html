@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Pricing{% endblock %}
+{% block content %}
+<section class="container page">
+  <h1>Subscription plan</h1>
+  <div class="card price-card">
+    <h2>AM Express Standard</h2>
+    <p class="price">PKR {{ subscription_price_pkr }}<small> / month</small></p>
+    <ul class="list">
+      <li>Unlimited parcels for your company</li>
+      <li>Staff, rider, sender and receiver accounts</li>
+      <li>Live tracking and reports</li>
+    </ul>
+    <p class="muted">Pay via JazzCash, EasyPaisa, card or bank transfer.</p>
+    <a class="btn btn-primary" href="{% url 'accounts:signup' %}">Get started</a>
+  </div>
+</section>
+{% endblock %}
